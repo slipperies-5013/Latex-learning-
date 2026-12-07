@@ -1,0 +1,1675 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newcolumntype{T}{>{\ttfamily} l}
+
+
+\begin{document}
+
+\author{Chad
+\\The University of Melborne}
+\title{{\bfseries  \huge Latex Learning}}
+\date{14/06/2026}
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Some basic logics of LaTex}
+
+	\subsection{About indent}
+
+The indent means nothing in LaTex, except for the blank line means a new paragraph.
+
+More than one blank line has the same function of one blank line. 
+
+Use indent and blank lines to make the code more \textbf{readable}.
+
+	\subsection{Document class}
+		\subsubsection{Basis}
+
+The \texttt{\textbackslash documentclass} command is required in \textbf{all} LaTex documents, and is (almost) always the first command you should have
+
+the document class set up the general layout of the document, for example
+\\\begin{itemize}
+	\item design: margins, fonts, spacing, etc
+	\item what chapters are available
+	\item if the title should be on a seperate page
+	\end{itemize}
+
+The document class line can also set \emph{global options}: things that apply to the document as a whole. These are given in square brackets: \texttt{\textbackslash documentclass[options]\{name\}}. The optional information given in square brackets.
+
+		\subsubsection{The base class}
+
+LaTex is supplied with a set of standard of standard classes.
+\begin{itemize}
+\item article
+	\\short documents without chapters
+\item report
+	\\longer documents with chapters, single-sided printing
+\item book
+	\\longer documents with chapters, double-sided printing, with front- and back-matter (for example an index)
+\item letter
+	\\correspondence with no sections
+\item slides
+	\\for making physical presentations, but not creating interactive pdf-based presentations. No practical use in modern work. 
+\end{itemize}
+
+The \texttt{article, report} and \texttt{book} classes have very similar commands available. When writing a \texttt{letter}, the commands are a little bit different. With code like:
+\\\texttt{
+			\textbackslash documentclass\{letter\}
+\\			\textbackslash usepackage[T1]\{fontenc\}
+\\			\textbackslash begin\{document\}
+\\
+\\			\textbackslash signature\{My Name\}\footnote{The name will appear after the closing command}
+\\			\textbackslash address\{123 Main Street \textbackslash \textbackslash City, Country\}
+\\			\textbackslash date\{\textbackslash today\} \footnote{Again, you can raplace \textbackslash today with a certain date. If the date command is missing, it will add a date automatically}\footnote{The order of the information provided doesn't matter, the letter class will genearte the letter with information provided in a certain order}
+\\
+\\			\textbackslash begin\{letter\}\footnote{A document can have multiple letters, so it is important to have both \texttt{\textbackslash begin\{document\}} and \texttt{\textbackslash begin\{letter\}}}\{Your Name \textbackslash \textbackslash 456 Park Avenue \textbackslash \textbackslash City, Country\}
+\footnote{The information of the receiver of the letter is required, even though you can miss some of the information, the second \{information\} is mandatory}
+\\
+\\			\textbackslash opening\{Dear Jane,\}
+\\
+\\I hope this letter finds you well.
+\\
+\\			\textbackslash closing\{Yours sincerely,\} \footnote{Alternative to \textbackslash endings. The signature will be attached after it automatically.}
+\\
+\\			\textbackslash end\{letter\}
+\\
+\\			\textbackslash end\{document\}
+}
+
+The standard \texttt{article, report} and \texttt{book} classes take the options \texttt{10pt, 11pt} and \texttt{12pt} to change font size. And \texttt{twocolumn} to make a two-column document.
+
+		\subsubsection{Function-rich classes}
+
+There are also many other classws with some other designs. For example, the American Mathematical Society provide variants of the standard classes \texttt{amsart, amsbook} with a more traditional design closer to that used in mathematics journal publications
+\\
+\\\textbf{journal-specific classes}
+
+Many journals provide LaTex class for submissions. It is normally provided by the editor office. Many of them is available on \texttt{ctan.org} and in standard Tex distributuions.
+\\
+\\\textbf{classes for presentations}
+
+\texttt{slides} class was written for making 'classical printed slides'. Two classes have been developed to support on-screen presentations: \texttt{beamer} and \texttt{powerdot}. The \texttt{beamer} is more common one, here is an example:
+\\\texttt{
+			\textbackslash documentclass\{beamer\}
+\\			\textbackslash usepackage[T1]\{fontenc\}
+\\			\textbackslash begin\{document\}
+\\
+\\			\textbackslash begin\{frame\}\footnote{The content of the first slide start from here}
+\\				\textbackslash frametitle\{A first frame\}
+\\				Some text
+\\			\textbackslash end\{frame\}\footnote{The content of the second slide ends from here}
+\\
+\\			\textbackslash begin\{frame\}
+\\				\textbackslash frametitle\{A second frame\}
+\\				Different text
+\\				\textbackslash begin\{itemize\}
+\\					\textbackslash item<1->\footnote{The <1-> and <2-> here will create two slides with <1-> popping up first and then the second one} First item
+\\					\textbackslash item<2-> Second item
+\\				\textbackslash end\{itemize\}
+\\			\textbackslash end\{frame\}
+\\
+\\			\textbackslash end\{document\}
+}
+\\
+\\\textbf{classes for pictures}
+
+There are occasions when you need to make a text-heavy image using LaTex. The \texttt{standalone} class will automatically sets the size of the page to surround the printed content. For example:
+\\\texttt{
+\\			\textbackslash documentclass\{standalone\}
+\\			\textbackslash usepackage[T1]\{fontenc\}
+\\			\textbackslash begin\{document\}
+\\			A simple document: this will be a very small box of picture!
+\\			\textbackslash end\{document\}
+}
+
+	\subsection{Argument, command, environment, group and declaration}
+\begin{itemize}
+	\item Argument
+\\		An argument is a required/optional piece of input that follows a LaTex command. It tells the command what to act on. The command will throw an error if you miss the required command.
+\\		The curly braces \{\} represent required argument while the square braces [] is optional. 
+	\item Command
+\\		Command is a core instruction (starts with \textbackslash, followed by letters/one symbol) that performs an action. They act \textbf{locally} \textit{(only in their arrguments/immediate contect)}
+	\item environment
+\\		An environment is a set of commands that starts with a \texttt{begin} and a \texttt{end}. For every \texttt{begin}, you must have one corresponding \texttt{end}, otherwise you will get an error.
+    \item Group
+\\      A group is the content enclosed by "\{\}", it is like a tiny environment where a declaration can perfectly function inside it. For example: \texttt{\{<a declaration> the text that declaration work on.\}}
+	\item Declaration
+\\		Declaration is a special type of command that changes the global/local formatting state of the document—-it has no argument and its effect persists until overridden (by another declaration) or limited by a braced group \{\}
+\\		From another perspective, \texttt{\textbackslash declaration (the content that the declaration applies for)} is another way to set an environment for the declaration to function.
+\end{itemize}
+
+	\subsection{The length system}
+There are various units in Latex which can be used in some parameters to represent a length.
+\begin{center}
+\begin{tabular}{l|p{25em}}
+\textbf{Abbreviation} & \textbf{Value} \\
+\toprule
+\texttt{pt} & A point(pt) is approximately 1/72.27 inch, which is about 0.0138 inch or 0.3515 mm \\
+\midrule
+\texttt{mm} & A millimeter \\
+\midrule
+\texttt{cm} & A centimeter \\
+\midrule
+\texttt{in} & An inch \\
+\midrule
+\texttt{ex} & Roughly the height of an "x" (lowercase) in the current font (it depends on the current font used) \\
+\midrule
+\texttt{em} & Roughly the width of an "M" (uppercase) in the current font \\
+\midrule
+\texttt{mu} & math unit equal to 1/18 em, where em is taken from the math symbols family \\
+\midrule
+\texttt{sp} & so-called "special points", a low-level unit of measure where 65536sp=1pt \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+	\subsection{Writing Chinese}
+
+In order to type Chinese in LaTex, we need to use \texttt{XeLaTex} compilers because it support UFT-8 encoded text. 
+
+Also, the document class should change to \texttt{ctextart}
+
+\newpage
+
+
+	\section{Commands for the paragraphs}
+
+		\subsection{sectioning commands}
+
+There are some several commands that LaTex provide:
+\\ \verb|\chapter{chapter title}| \footnote{It should be reminded that we need \texttt{\textbackslash documentclass \{report\} } or \texttt{\textbackslash documentclass \{book\} } for this}
+\\ 		\verb|\section{section title}|
+\\ 		\verb|\subsection{subsection title}|
+\\ 		\verb|\subsubsection{subsubsection title}|\footnote{section and subsection have a strict order}
+\\ 		\verb|\paragraph{name of the paragraph}|\footnote{paragraph command and the (sub)section command don't follow the order (i.e. you can have \textbackslash paragraph without any \textbackslash (sub)section or in any of them)}
+
+
+		\subsection{footnote}
+
+Insert the footnote anywhere you want in the text, it will generate a labelled footnote with the content you've texted.
+\\Use: \texttt{\textbackslash footnote\{content of the footnote\}}
+
+Mind that a footnote \textbf{cannot} work inside a section! (nor subsection and subsubsection)
+
+		\subsection{title, author, date and maketitle}
+
+The commands \texttt{\textbackslash author}, \texttt{\textbackslash title} and \texttt{\textbackslash date} save information, and \texttt{\textbackslash maketitle} use it. 
+\\Even though the information input is random, the \texttt{\textbackslash maketitle} command will automatically organize it in \textbf{title->author->date} order.
+\\The content in the \{ \} do not matter. Even though you don't really put a date inside, you'll still gat a corresponding output.
+
+If you don't give a date, it will automatically put the date of today on it. 
+\\If you don't have a title, it will give you an error
+
+The design provided by \texttt{\textbackslash maketitle}depends on the document class
+\\Use:
+\\\texttt{\textbackslash title\{name of the title\}}
+\\\texttt{\textbackslash author\{name of the author 1 \textbackslash and name of the author 2\}}
+\\\texttt{\textbackslash date\{the date\}}
+\\\texttt{\textbackslash maketitle}
+
+		\subsection{Changing design}
+
+If there's no special command, the design of the document will follow the default setting. However, we can change some of the design using \texttt{geometry} package. Here is an example:
+\texttt{
+\\			\textbackslash documentclass\{book\}
+\\			\textbackslash usepackage[T1]\{fontenc\}
+\\			\textbackslash usepackage[margin=1in]\{geometry\}
+\\
+\\			\textbackslash begin\{document\}
+\\			Hey world!
+\\
+\\			This is a document.
+\\
+\\			\%============== \footnote{You can use this to make the document more readable}
+\\			\textbackslash chapter\{Chapter One\}
+\\			Introduction to the chapter
+\\
+\\			\textbackslash section\{Title of the first section\}
+\\			Text of material in the first section
+\\
+\\			Second paragraph
+\\
+\\			\textbackslash subsection\{Subsection of the first section\}
+\\
+\\			Text of material in the sunsection
+\\
+\\			\%===============
+\\			\textbackslash section\{Second section\}
+\\
+\\			Text of the second section.
+\\
+\\			\textbackslash end\{document\}
+}
+
+		\subsection{Defining commands}
+
+Sometimes you need a command specific to your document, either some functionality not found in available packages or simply a command to enter a common expression that is used multiple times.
+
+The following example shows a command to produce keybords with a specific style applied.
+\\
+\\\textbf{Basic Syntax}
+\\\texttt{\textbackslash newcommand\{\textbackslash commandname\footnote{Important! The name of the newcommand should be a single word without a spacing in them}\}
+[num]\{definition\}}
+\begin{itemize}
+	\item \texttt{\textbackslash commandname}
+\\			The name of the new command(must start with a backslash \textbackslash and cannot already exist
+\\			When using the new command, treat it as a command and use it like \texttt{\textbackslash commandname\{\}}
+	\item \texttt{[num]} (Optional)
+\\			Number of arguments your command takes (from1 to 9). Default is \textbf{0}
+	\item \{definition\}
+\\			The content or LaTex instructions that this command will execute. Use \#1, \#2, etc, to represent arguments if applicable.
+\end{itemize}
+
+\textbf{Some examples}
+\begin{enumerate}
+	\item Command without arguments
+\texttt{
+\\			\textbackslash documentclass\{article\}
+\\			
+\\			\textbackslash newcommand\{\textbackslash HW\}\{Hello, World!\}
+\\
+\\			\textbackslash begin\{document\}
+\\			\textbackslash HW \%You will get an output of "Hello, World!"
+\\			\textbackslash end\{document\}
+}
+		\item Command with one argument
+\texttt{
+\\			\textbackslash newcommand\{\textbackslash greet\}[1]\{Hello, \#1!\}
+\\
+\\			\textbackslash greet\{Alice\} \% output: Hello, Alice!
+\\			\textbackslash greet\{Jack\} \% output: Hello, Jack!
+}
+		\item Command with multiple arguments
+\texttt{
+\\			\textbackslash newcommand\{\textbackslash fullname\}[2]\{\#1\#2\}
+\\			My name is \textbackslash fullname\{givenname\}\{surname\} \%output: givenname surname\}
+}
+		\item Command with default argument
+\texttt{
+\\			\textbackslash newcommand\{\textbackslash greetdefault\}[2][Friend]\{Hello, \#1 \#2!\} \footnote{In LaTex, \texttt{\#1} is set to be the default one. If you want the second argument to be the default one, you can change the order to \texttt{\#2 \#1}}
+\\			\textbackslash greetdefault\{Alice\} \%output: Hello, Friend Alice!
+\\			\textbackslash greetdefault[Dr.]\{Smith\} \%output: Hello, Dr. Smith!
+}
+\end{enumerate}
+
+Beware that defining too many commands or defining commands with multiple arguments may make the document source harder to understand as it is using an unfamiliar syntax. The ability to define document-specific commands should be used with care.
+
+    \subsection{renew command}
+
+For those commands that have already been defined, you can use \texttt{\textbackslash renewcommand\{<name of the command>\}\{definition\}} to change it.
+
+    \subsection{Defining environment}
+
+Basic syntax: \texttt{\textbackslash newenvironment\{<environment name>\}\{<comments before the code>\}\{<comments after the code>\}}
+
+An example:\texttt{
+\\  \textbackslash usepackage\{framed\}
+\\  \textbackslash newenvironment\{note\}
+\\  \{
+\\  \textbackslash vspace\{5ex\}
+\\  \textbackslash begin\{framed\}
+\\  \textbackslash textbf\{\textbackslash textcolor\{red\}\{Note: \}\}
+\\  \textbackslash par
+\\  \}
+\\  \{
+\\  \textbackslash end\{framed\}
+\\  \textbackslash vspace\{5ex\}
+\\  \}
+}
+
+Builds an environment that:
+\begin{itemize}
+    \item has a verticle space of 5ex at the top and the bottom of th environment.
+    \item has a single frame around 
+    \item has a \texttt{\textbf{\textcolor{red}{Note: }}} at the first line of the environment
+    \item the content will be on another paragraph
+\end{itemize}
+
+		\subsection{testing the outfit}
+
+In LaTex, we can use the \textbackslash \{lipsum\} to test the declarations for the whole environment and to see the typeset.
+
+Lipsum is essentially a random text for test to see the outfit of the commands and declarations. The text itself is derived from a scrambled section of "De finibus bonorum et malorum," a 1st-century BC Latin text by Cicero, and it has been used as a standard dummy text since the 1500s.
+
+\textbf{Syntax}
+\texttt{
+\\			\textbackslash documentclass\{article\}
+\\			\textbackslash usepackage\{lipsum\}
+\\			\textbackslash begin\{document\}
+\\			\textbackslash lipsum \%get the first three paragraphs defaultly
+\\			\textbackslash lipsum[1-2] \%get the first two (1 to 2) paragraphs by the argument
+\\			\textbackslash lipsum[1][1-3] \%get the first three sentences (1 to 3) of the first (1) paragraph.
+}
+
+\newpage
+
+\section{Lists}
+
+Insert a list by using list command. Mind that this is a \texttt{begin} and \texttt{end} closed loop
+
+There are a number of different types of lists:
+\begin{description}
+\item[enumerate:] create a list with a \textbf{automatic number} for the items 
+\item[itemize:] create a list with \textbf{a black dot} at the beginnign of each item
+\item[description:] create a list with \textbf{descriptions} of the item
+\end{description}
+
+Use: 
+\\\textbf{enumerate and itemize}
+\\ \texttt{\textbackslash begin\{enumerate or itemize\}
+\\		\textbackslash item +(name of the item1)
+\\		\textbackslash item +(name of the item2)
+\\		……
+\\	\textbackslash end\{enumerate or itemize\}}
+\\
+\\\textbf{description}
+\\ \texttt{\textbackslash begin\{description\}
+\\		\textbackslash item[item1:] description of the item
+\\		\textbackslash item[item2:] description of the item
+\\		……
+\\	\textbackslash end\{description\}}
+\\
+\\You can even insert a list as an item of the list, like: 
+\\\texttt{\textbackslash item \textbackslash begin\{nested list format\}
+\\\textbackslash item +(nested list item 1)
+\\……
+\\\textbackslash end\{nested list format\}}
+\\
+\\You can also insert some other not \texttt{\textbackslash item} lines in the list loop, like:
+\\\texttt{\textbackslash item item001
+\\			some other things
+\\			\textbackslash item item002}
+
+All the lists with enumerate will be given a number while itemized lists will be given a dot.
+
+\newpage
+
+
+\section{Including Graphics and positioning}
+
+This will show how to include external graphics files into the document, how to change the appearance, and how to position or float them automatically. \textbf{Always to include the \texttt{\textbackslash graphicx package}!}
+
+
+	\subsection{Uploading images (for Overleaf)}
+
+You can upload images to the current folders and new-created folders. Once you have some files in your folder you can use them within your document.
+	
+	\subsection{The folder path to images}
+
+When working on a document with several images, it's possible to keep those images in one or more seperated folders so that the project is more organized.
+
+The command \texttt{\textbackslash graphicspath\{ \{images/\} \} }tells LaTex to look in the \texttt{images} folder. The path is \textbf{\textit{relative}} to the current working dictionary. So the compiler will look for the file in the same folder as the code\footnote{Attention that this is not always the main folder. Because the code may be located in the a sub-folder of the main folder and the main folder may contain another .tex file} where the image is included. This is a \textbf{\textit{default}} setting!
+
+While the command \texttt{\textbackslash graphicspath\{ \{./images/\} \}} can \textbf{\textit{always}} lead the compiler to the main folder. Thus, \textbf{it is best practice to specify the graphics path to be relative to the main \texttt{.tex} file by using \texttt{\textbackslash graphicspath\{ \{./images/\} \}}!}
+
+The path can also be \textbf{\textit{absolute}}, is the exact location of the file on the system is specified. For example, if you were working on a local LaTex installation on your own device:
+\texttt{
+\\		\%Path in Windows format:
+\\		\textbackslash graphicspath\{ \{c:/user/images/\} \}
+\\
+\\		\%Path in Unix-like (Linux, Mac OS) format:
+\\		\textbackslash graphicspath\{ \{/home/user/images/\} \}
+}
+
+You can also set multiple paths if the images are saved in more than one folder. For instance, if there are two folders named \texttt{image1} and \texttt{image2}, use the command:
+\texttt{
+\\		\textbackslash graphicspath\{ \{./image1/\}\{./image2/\} \}
+}
+
+Place the command before the \texttt{\textbackslash begin\{document\}} command. 
+
+	\subsection{Including the images in the file}
+
+The \texttt{\textbackslash includegraphics\{universe\}} command is the one that actually includes the image in the document. Here \texttt{universe} is the name of the file containing the image without the extension, the \texttt{universe.PNG} becomes \texttt{universe}. The file name of the image should NOT contain \textit{white spaces nor multiple dots}
+
+	\subsection{Altering graphic appearance}
+
+The \texttt{\textbackslash includegraphics} command has many options to control the size and shape of the included images and to trim down material.
+
+All of the following commands should be included in the optional argument of the \texttt{\textbackslash includegraphics} command.
+		
+		\begin{itemize}
+			\item \texttt{width} and \texttt{height}
+\\				The most obvious thing to set is the \texttt{width} and \texttt{height} of an image, which are often given relative to the \texttt{\textbackslash textwidth}, \texttt{\textbackslash linewidth}, \texttt{\textbackslash textheight}, \texttt{\textbackslash columnsep} and \texttt{\textbackslash paperheight}. The \texttt{\textbackslash textwidth} command is the width of the text block on the physical page, whereas \texttt{\textbackslash linewidth} is the \textit{current} width, which might locally be different (The different is most obvious with class option \texttt{twocolumn}). LaTex will automatically scale the image so that the aspect ratio stays correct.
+\\				Use it like: 
+				\texttt{\textbackslash includegraphics[width=?cm, height=?cm]\{image\}}
+\\				It should be noted that \texttt{\textbackslash textwidth}, \texttt{\textbackslash linewidth} and \texttt{\textbackslash textheight} are all a dimension(i.e. a constant). So, the (dimension) in the setting of the width and the height can be \texttt{0.5\textbackslash textwidth}, which means a half of the textwidth!
+		
+			\item \texttt{scale}
+\\				The command \texttt{\textbackslash includegraphics[scale=1.5]\{example\}} will incllude the image \texttt{example} in the document while the optional argument \texttt{scale=1.5} will scale the image 1.5 times its real size.
+
+
+		\item \texttt{angle}
+\\				You can rotate the picture \textit{anti-clockwise} by using the \texttt{[angle=target angle]} command.
+
+\end{itemize}
+
+	\subsection{Positioning figures}
+
+The \texttt{figure} environment is used to display pictures as floating elements within the document. This means you include the picture inside the \texttt{figure} environment and you don't have to worry about the the position. LaTex will position it in a such way that it fits within the flow of the document. 
+
+Sometimeswe need to have more control over the way figures are displaced. An additional parameter can be passed to determine the figure positioning. Place the parameter in the optional argument like:\texttt{
+\\			\textbackslash begin\{figure\}[optional argument]
+\\			\textbackslash includegraphics\{example-figure\}
+\\			\textbackslash end\{figure\}
+}
+
+Different characters can represent different meanings:
+	\begin{itemize}
+		\item \texttt{h}
+\\			Place the float \textit{here}, i.e., \textit{approximately} at the same point it occurs in the source text (however, not \textit{exactly} at the spot)
+
+		\item \texttt{t}
+\\			Position at the top of the \textit{page}
+
+		\item \texttt{b}
+\\			Position at the bottom of the page
+
+		\item \texttt{p}
+\\			Place on a special page for floats only
+
+		\item \texttt{!}
+\\			Override internal parameters LaTex uses for determing "good" float positions
+
+			It is mostly used combined with other arguments. like: \texttt{[h!]} instructs LaTex to try its best to place the figure \textit{here} in the text, ignoring the internal restrictions that might prevent it. Also, it's recommended to provide several options, such as \texttt{[!htbp]}, to give LaTex flexibility.
+
+			For \texttt{!}, its place of appearance in the argument does not matter, like \texttt{[!htbp]} works the same as \texttt{[htb!p]}. But the position of the others often indicates the order. For example, \texttt{[!htbp]} means that \texttt{h} first, then \texttt{t}, then \texttt{b}, then \texttt{p}.
+
+		\item \texttt{H}
+\\			Places the float at precisely the location in the LaTex code. Requires the \texttt{float} package, though may cause problems occationally. This is somewhat equivilant to \texttt{h}!
+
+	\end{itemize}
+
+	\subsection{wrapping text around figures}
+
+It's also possible to \textbf{wrap} the text around a figure. This will make it look better when the document contains small pictures.
+
+You need to \texttt{\textbackslash usepackage \{wrapfig\}} and use the \texttt{wrapfigure} environment. Then, we can place an \texttt{\textbackslash includegraphics} command inside it to create a figure around which text will be wrapped. Here is how we can specify a \textit{wrapfigure} environment.
+\texttt{
+\\			\textbackslash usepackage\{wrapfig\}
+\\			\textbackslash begin\{wrapfigure\}[lineheight]\{position\}\{width\}
+\\			……
+\\			\textbackslash end\{wrapfigure\}
+}
+
+The \texttt{position} parameter has eight possible values:
+\begin{center}
+\begin{tabular}{|c c||c|}
+\hline
+r & R & right side of the text \\
+\hline
+l & L & left side of the text \\
+\hline
+i & I & inside edge-near the binding (in a \textit{two side} document) \\
+\hline
+o & O & outside edge-far from the binding \\
+\hline
+\end{tabular}
+\end{center}
+
+The uppercase version allows the figure to float. The lowercase version means exactly \textit{here}.
+
+It should be noted that the \texttt{\{width\}} parameter is the width of figure box, but \textbf{\textit{not}} the width of the image itself. the width of the image should be included in \texttt{\textbackslash includegraphics} command.
+
+You can also use \texttt{\textbackslash centering} declaration inside the whole environment. This means the image will be centred in reference to the container, instead of the whole text.
+
+	\subsection{Captioning, labelling and referring (within the \texttt{figure} environment)}
+
+\textit{Captioning} images to add a brief description and \textit{labelling} them for further reference.
+
+			\subsubsection{Captions}
+
+Just add the \texttt{\textbackslash caption \{Some description\}} and inside the the braces write the text to ne shown. The placement of the caption depends on where you place the command:
+\\If it's above the \texttt{includegraphics} then the caption will be on top of it, if it's below then the caption will also be set below the figure. Like:
+\texttt{
+\\	\textbackslash begin\{figure\} [h]
+\\	\textbackslash caption\{Example of a parametric plot (\$\textbackslash sin (x), \textbackslash cos(x), x\$)\}
+\\	\textbackslash centering 
+\\	\textbackslash includegraphics[width=0.5 \textbackslash textwidth] \{spiral\}
+\\	\textbackslash end\{figure\}
+}
+
+The \texttt{sidecap} package uses similar code to accomplish this. This package can add caption on left or right of the figure.
+
+			\subsubsection{Labels and cross-references}
+
+Figures, just as many other elements in a LaTex document (equations, tables, plots, etc) can be referenced within the text. 
+
+Just add a \texttt{\textbackslash label} to the \texttt{figure} or \texttt{SCfigure} (corresponding to the \texttt{sidecap} package) environment, then later use that label to refer the picture. Like:
+\texttt{
+\\	\textbackslash begin\{figure\} [h]
+\\	\textbackslash includegraphics[width=0.5 \textbackslash textwidth] \{mesh\}
+\\	\textbackslash caption\{Example of a plot\}
+\\	\textbackslash label\{fig:mesh1\}
+\\	\textbackslash end\{figure\}
+\\
+\\	As you can see in the figure \textbackslash ref\{fig:mesh1\}, …
+}
+
+There are three commands that generate cross-reference in the example 
+
+				\begin{itemize}
+					\item \texttt{\textbackslash label\{fig:mesh1\}}
+This will set a label for this figure. Since labels can be used in several types (table, figure, etc.) of elements within the document, remember to use a \textbf{prefix}, such as \texttt{fig:} in the example.
+					\item \texttt{\textbackslash ref\{fig:mesh1\}}
+This command will insert the number assigned to the figure. It's automatically generated and will be updated if inserted some other figure before the referenced one. 
+					\item \texttt{\textbackslash pageref\{fig:mesh1\}}
+This prints out the number where the referenced image appears.
+				\end{itemize}
+\textbf{\textit{The \texttt{\textbackslash caption} is mandatory to reference a figure}}
+
+
+			\subsection{List of Figures}
+
+\texttt{\textbackslash listoffigures} can automatically generate \textit{a list of figures}.
+
+This command only works on \textit{captioned figures}.
+
+\newpage
+
+		
+\section{Tables}\footnote{the \texttt{\textbackslash footnote} command will not function in a table}
+
+You can insert a table using \textit{Visual Editor} as well as using just \textit{Code Editor}.
+
+		\subsection{Table basic}
+
+We can start with one of the simplest examples of a table.
+\texttt{
+\\			\textbackslash begin\{center\} \footnote{the \texttt{\textbackslash begin\{center\}} environment here is not necessary, it will automatically aligned to left without it.}
+\\			\textbackslash begin\{tabular\}\{ c c c \}
+\\			cell 1 \& cell 2 \& cell 3 \textbackslash \textbackslash 
+\\			cell4 \& cell5 \& cell6 \textbackslash \textbackslash 
+\\			cell7 \& cell8 \& cell9 \textbackslash \textbackslash
+\\			\textbackslash end\{tabular\}
+\\			\textbackslash end\{center\}
+}
+
+You can get output like:
+\begin{center}
+\begin{tabular}{c c c}
+cell 1 & cell 2 & cell 3 \\
+cell4 & cell5 & cell6 \\
+cell7 & cell8 & cell9 \\
+\end{tabular}
+\end{center}
+
+The \texttt{center} environment here ensures that the table \begin{itemize}
+	\item is placed in the middle of the page width rather than being left aligned by default. 
+	\item vertical spacing above and below the surrounding taxt
+\end{itemize}
+This is not a necessary environment for table. 
+
+The \texttt{tabular} environment is the default LaTex method to create tables with a parametre to this environment. Here we use \texttt{\{c c c\}} which tells LaTex there are three columns and the text inside each one of them must be centered. You can also use the \texttt{r} kto align the text to the tight and \texttt{l} for left alignment.
+
+Each \texttt{\&} is a cell seperator and the \texttt{\textbackslash \textbackslash} sets the end of this row.
+
+The \texttt{tabular} environment provides additiional flexibility. For example, you can put seperate lines in between each column.
+\texttt{
+\\			\textbackslash begin\{center\}
+\\			\textbackslash begin\{tabular\}\{ ||c|c|c|| \}
+\\			\textbackslash hline
+\\			cell 1 \& cell 2 \& cell 3 \textbackslash \textbackslash 
+\\			cell4 \& cell5 \& cell6 \textbackslash \textbackslash 
+\\			cell7 \& cell8 \& cell9 \textbackslash \textbackslash
+\\			\textbackslash hline
+\\			\textbackslash hline
+\\			\textbackslash end\{tabular\}
+\\			\textbackslash end\{center\}
+}
+
+You can get output like:
+\begin{center}
+\begin{tabular}{||c|c|c||}
+\hline
+cell 1 & cell 2 & cell 3 \\
+cell4 & cell5 & cell6 \\
+cell7 & cell8 & cell9 \\
+\hline
+\hline
+\end{tabular}
+\end{center}
+
+You can add horizontal lines by using \texttt{\textbackslash hline} command, and adding vertical lines by justifying the argument in the environment. There is no limit for the numbers of lines used.
+
+You can control the space of a line by adding an argument after the row, like: \texttt{cell1 \& cell2 \& cell3 \textbackslash \textbackslash  [1em]} 
+
+	\subsection{Advanced control over tables by \texttt{array} package} \footnote{Always remember to usepackage!}
+
+You can also make a table with some fixed width. Use \texttt{array} package and add some specific arguments to set fixed column widths:
+\texttt{
+\\			\textbackslash documentclass\{article\}
+\\			\textbackslash usepackage\{array\}
+\\			\textbackslash begin\{document\}
+\\			\textbackslash begin\{center\}
+\\			\textbackslash begin\{tabular\}\{|m\{5em\} | m\{1cm\} | m\{1cm\}|\}
+\\			Then the content of the table can continue here as usual
+}
+
+There are a lot of options in the parameters here to replace \texttt{m\{5em\}}, including:
+
+\begin{center}
+\begin{tabular}{l|p{25em}}
+\hline
+\texttt{l} & left aligned column, with natural width of the widest cell, so \texttt{\{lll\}} and \texttt{\{l l l\}} are the same \\
+\hline
+\texttt{c} & centered column , with natural width of the widest cell \\
+\hline
+\texttt{r} & right aligned column , with natural width of the widest cell \\
+\hline
+\texttt{p\{width\}} & a column with a fixed \texttt{width}; the next will be automatically line wrapped and fully adjusted \\
+\hline
+\texttt{m\{width\}} & like \texttt{p}, but vertically centered compared to the rest of the row \\
+\hline
+\texttt{b\{width\}} & like \texttt{p}, but bottom aligned \\
+\hline
+\texttt{w\{align\}\{width\}} & prints the contexts with a fixed \texttt{width}, silently overprinting if things get larger. Can choose the horizontal alignment using \texttt{l, c} or \texttt{r} \\
+\hline
+\texttt{W\{align\}\{width\}} & like \texttt{w}, but this will issue an overfull box warning if things get too wide \\
+\hline
+\end{tabular}
+\end{center}
+
+There are also some other useful commands, like: 
+
+\begin{center}
+\begin{tabular}{l|p{25em}}
+\hline
+\texttt{*\{num\}\{string\}} & repeats \texttt{string} (the column format code to repeat, like \texttt{c, l, r, |c|}) for \texttt{num} times in the preamble. Can define multiple identically columns using this.\\
+\hline
+\texttt{>\{decl\}} & this will put \texttt{decl} (a declaration) before the contents of every cell in the following column. This \texttt{decl} can be font or color, to change the set of the words in the following column only, or can be some special characters, like \texttt{>\{\$\}} will put "\$" in front of the cell after\\
+\hline
+\texttt{<\{decl\}} & this will put \texttt{decl} after the contents of each cell in the previous column.\\
+\hline
+\texttt{|} & add a verticle rule\\
+\hline
+\texttt{@\{decl\}} & replace the space between two columns with \texttt{decl}, moving the space. For example, \texttt{l@\{ : \}l} replaces the default space between two columns and replace it with ":". Mind the space inside the bracket will put the same amount of space in the corresponding place.\\
+\hline
+\texttt{!\{decl\}} & add \texttt{decl} in the center of the existing space, not moving the space\\
+\hline
+\end{tabular}
+\end{center}
+
+	\subsection{Some other ways to insert horizontal lines (rules) using \texttt{booktabs}}\footnote{always remember to use package!} package
+
+\texttt{booktab} package provides four different types of lines. They are: \texttt{\textbackslash toprule, \textbackslash midrule, \textbackslash bottomrule} and \texttt{\textbackslash cmidrule\{\}}. 
+
+The \texttt{\textbackslash cmidrule\{num-num\}} can draw a rule that doesn't span the entire width of the table but only a specified range. The column range is entered as a number span. Even if you only want to draw the rule for a single column you can specify it as \texttt{\{1-1\}} 
+
+An example is: \texttt{
+\\	\textbackslash usepackage\{booktabs\}
+\\	\textbackslash usepackage\{array\}
+\\	\textbackslash begin\{document\}
+\\	\textbackslash begin\{tabular\}\{lll\}
+\\	\textbackslash toprule
+\\	Animal \& Food \& Size \textbackslash \textbackslash
+\\	\textbackslash midrule
+\\	dog \& meat \& medium \textbackslash \textbackslash
+\\	\textbackslash cmidrule\{1-2\}
+\\	horse \& hay \& large \textbackslash \textbackslash
+\\	\textbackslash cmidrule\{1-1\}
+\\	\textbackslash cmidrule\{3-3\}
+\\	Frog \& flies \& small \textbackslash \textbackslash
+\\ \textbackslash bottomrule 
+\\ \textbackslash end\{tabular\}
+\\	\textbackslash end\{document\}
+}
+
+Theoretically, you an use \texttt{\textbackslash toprule, \textbackslash midrule} and \texttt{\textbackslash bottomrule} multiple times in a single \texttt{tabular} environment. However, the \texttt{\textbackslash toprule} and \texttt{\textbackslash bottomrule} gives you nothing other than a thicker rule.
+
+Sometimes you don't want to use a rule to seperate but use some spacing, you can use \texttt{\textbackslash addlinespace} to insert a small skip. Like:\texttt{
+\\	dog \& meat \& medium \textbackslash \textbackslash
+\\	\textbackslash addlinespace
+\\	horse \& hay \& large \textbackslash \textbackslash
+}
+
+You can also specify rhe rule's thickness by using an  optional argument in brackets. Like: \texttt{\textbackslash toprule[2pt]}
+
+	\subsection{Merging Cells}
+
+You can merge cells horizontally by using the \texttt{\textbackslash multicolumn} command \footnote{a built-in command}. \textbf{It should be used as the first thing in a cell.} \texttt{multicolumn} takes three arguments, they are:
+\begin{enumerate}
+\item The number of the cells which should be merged
+\item The alignment of the merged cell 
+\item The contents of the merged cell
+\end{enumerate}
+The alignment can contain any legal parameter in \texttt{tabular}, but only a \textit{single type}
+
+An example is: \texttt{
+\\	\textbackslash usepackage\{array\}
+\\	\textbackslash begin\{document\}
+\\	\textbackslash begin\{tabular\}\{lll\}
+\\	\textbackslash hline
+\\	Animal \& Food \& Size \textbackslash \textbackslash
+\\	\textbackslash hline
+\\	dog \& meat \& medium \textbackslash \textbackslash
+\\	horse \& hay \& large \textbackslash \textbackslash
+\\	Frog \& \textbackslash multicolumn\{2\}\{c\}\{unknown\} \textbackslash \textbackslash
+\\ \textbackslash end\{tabular\}
+\\	\textbackslash end\{document\}
+}
+
+You can also use \texttt{\textbackslash multicolumn} on a single cell to prevent the application of whatever you defined in the table preamble for the current column.
+
+Merging cells vertically isn't supported by LaTex. Usually we just leave the cells empty to give the sense, like: \texttt{    \& deer \& medium \textbackslash \textbackslash }
+
+You can also pretend to be merging vertical cells by splitting a vertical sell into two (also can be interpreted as adding a table in a single cell), like: \texttt{
+\\	\textbackslash begin\{tabular\}\{lc\}
+\\	\textbackslash toprule
+\\	Test \& \textbackslash begin\{tabular\}[b]\{@\{\}c@\{\}\}A\textbackslash \textbackslash a\textbackslash end\{tabular\} \textbackslash \textbackslash \footnote{you can write it prettier utilising line-changing and tab}
+\\	\textbackslash midrule 
+\\	Content \& is here \textbackslash \textbackslash
+\\	\textbackslash bottomrule
+\\	\textbackslash end\{tabular\}
+}
+
+You can get output like:
+\begin{center}
+\begin{tabular}{lcc}
+	\toprule
+	Test & \begin{tabular}[b]{@{}c@{}}
+					A\\
+					a
+			\end{tabular} \\
+	\midrule 
+	Content & is here \\
+	\bottomrule
+\end{tabular}
+\end{center}
+
+The optional argument supports the useage of \texttt{t,c} or \texttt{b} for top, centered or bottom aligned respectively. The default parameter is \texttt{c} 
+
+	\subsection{Multi-page tables using \texttt{longtable} package}\footnote{remember to \texttt{usepackage}}
+
+A \texttt{tabular} forms an unbreakable box so it must be small enough to fit on the page. Even if the table is not long enough to stretch to two pages, we can still use \texttt{longtable}, but it will take longer to compile.
+
+We can use \texttt{longtable} package to fix it. 
+
+There are four core declarations for the package:
+
+\begin{tabular}{l|p{25em}}
+Command & \multicolumn{1}{c}{Function} \\
+\toprule
+\texttt{\textbackslash endfirsthead} & The header above will show only on the first page \\
+\midrule
+\texttt{\textbackslash endhead} & The header above will show on every page, including the first page \\ 
+\midrule
+\texttt{\textbackslash endfoot} & The footer above will appear on every page, including the last \\
+\midrule
+\texttt{\textbackslash endlastfoot} & The footer above will only show on the last page \\
+\bottomrule 
+\end{tabular}
+
+They should appear in the following order in the \texttt{longtable} environment: 
+\begin{enumerate}
+\item the first header and \\ \texttt{\textbackslash endfirsthead}
+\item the general header and \\	\texttt{\textbackslash endhead}
+\item the general footer and \\	\texttt{\textbackslash endfoot}
+\item the last footer and \\	\texttt{\textbackslash endlastfoot}
+\item the actual data 
+\end{enumerate}
+
+Tip: When both \texttt{\textbackslash endfirsthead} and \texttt{\textbackslash endhead} appear in an environment, only the content above \texttt{\textbackslash endfirsthead} will appear as the header of the first page, same for the footer. 
+
+Now we give an example: \texttt{
+\\	\textbackslash usepackage\{longtable\}
+\\	\textbackslash begin\{longtable\}\{cc\}
+\\	Left side \& Right side \textbackslash \textbackslash
+\\	\textbackslash hline 
+\\	\textbackslash endhead
+\\	\textbackslash hline
+\\	\textbackslash endfoot
+\\	Data here 
+\\	\textbackslash end\{longtable\}
+}
+
+	\subsection{Adding notes inside table using \texttt{threeparttable} package}\footnote{Always remember to \texttt{usepackage}!}
+
+\texttt{footnote} command does not work inside a table. Using \texttt{threeparttable} package can help you make footnote-like marks in a table referring to notes \textit{under the table} (Mind this is still inside the table environment, but not at the bottom of the page).
+
+The notes will be set in a block the same width as the table. An example: \texttt{
+\\	\textbackslash usepackage\{threeparttable\}
+\\	\textbackslash begin\{table\}
+\\	\textbackslash begin\{threeparttable\}
+\\		
+\\	\textbackslash caption\{An Example\}
+\\	\textbackslash begin\{tabular\}\{ll\}
+\\	An entry \& 42\textbackslash tnote\{1\}\textbackslash \textbackslash
+\\	Another entry \& 24\textbackslash tnote\{2\}\textbackslash \textbackslash
+\\	\textbackslash end\{tabular\}
+\\	\textbackslash begin\{tablenotes\}
+\\	\textbackslash item [1] the first note
+\\	\textbackslash item [2] the second note
+\\	\textbackslash end\{tablenotes\}
+\\	
+\\	\textbackslash end\{threeparttable\}
+\\	\textbackslash end\{table\}
+}
+
+	\subsection{Defining new column types using \texttt{array} package}\footnote{Remember to \texttt{usepackage}}
+
+You can use \texttt{newcolumntype\{<name, which is a single letter>\}[<argument numbers>]\{<definition>\}} to define a new column type. The default for the argument number is 0. An example:\texttt{
+\\ \textbackslash newcolumntype\{B\}\{>\{\textbackslash bfseries\}c\}}
+
+Another example with a non-zero argument number:\texttt{
+\\	\textbackslash newcolumntype\{B\}[2]\{>\{columncolor\{\#1\}\}p\{\#2\}\}}
+
+In this example, \#1 is the colour, \#2 can be the column width (refer to \texttt{array} package)
+    
+    \subsection{adding caption and label}
+
+In order to add a caption and thus make a \texttt{label} for future referencing, we need to use \texttt{table} environment. Here is an example: \texttt{
+\\  \textbackslash begin\{table\}
+\\  \textbackslash centering 
+\\  \textbackslash caption\{<name>\}
+\\  \textbackslash label\{<ref-name>\}
+\\  \textbackslash begin\{tabular\}\{c|c\}
+\\  content of the table
+\\  \textbackslash end\{tabular\}
+\\  \textbackslash end\{table\}
+}
+
+You can also put \texttt{\textbackslash caption} after the \texttt{tabular} environment, in this case the caption will be under the table.
+
+In this circumstance, if you want the table to lie in the center, just add the declaration \texttt{\textbackslash centering} 
+
+\newpage
+
+
+	\section{Formatting: Fonts and Spacing}
+
+		\subsection{Special characters}
+		\label{subsec:specialcharacter}
+
+If you want to type in a special character
+\footnote{for \{,\},\$,\%,\&,\# and \_}, 
+most of the time you can simply use a backslash in front of it
+\footnote{However, this doesn't apply to some of the characters, like \textbackslash, \textasciitilde and \textasciicircum we can  utilise \textbackslash +text+name to print. However, even though \textbackslash verb|character| can also print what we want, but "verb" cannot be used inside another command}.
+
+		\subsection{\textit{Italic text}}
+
+textit is a command to make text italic, but it \textit{always} makes things italic, so it doesn't work for nested meterial. However, you can use \verb|\emph| to do some nesting. 
+\\For example, \verb|\emph{emphasis and \emph{nested} content}| gets output like: \emph{emphasis and \emph{nested} content} 
+\\while \texttt{\textbackslash textit\{italic and \textbackslash    textit\{nested\} content\}} gets output like: \textit{italic and \textit{nested} content}
+
+Different from \texttt{\textbackslash textit} which is a command that only applies to its argument, the \texttt{\textbackslash itshape} is a declaration that switches the font shape to italic for all subsequent text until the scope ends.  It can be either used in an argument or in an environment.
+\\
+\\\textbf{An example} 
+\texttt{
+\\	\textbackslash documentclass\{article\}
+\\	\textbackslash begin\{document\}
+\\
+\\	Normal text \textbackslash textit\{This part is italic\} but this part is normal again
+\\	Normal text \{\textbackslash itshape This part is italic until the group ends\} back to normal
+\\
+\\	\textbackslash begin\{quote\}
+\\	\textbackslash itshape
+\\	This entire quote will be in italics without wrapping each line in \textbackslash textit\{\}
+\\	\textbackslash end\{quote\}
+}
+
+It should be reminded that \texttt{\textbackslash itshape} \textbf{DOES NOT} change the spacing to make the text fit the italic style.
+
+While \texttt{\textbackslash textit} will add extra handling for math mode and spacing.
+
+		\subsection{\textbf{Bold text}}
+
+textbf can make text bold.
+
+use:\verb|\textbf{content}|
+
+It will give out like: \textbf{Bold text}
+
+The corresponding switch declaration is \texttt{\textbackslash bfseries}
+
+    \subsection{\textrm{Roman text}}
+
+\texttt{\textbackslash textrm} can render text in roman font style within math mode. 
+
+It ensures that the text appears in the \textit{default} document font, preserving the surrounding font parameters like size and weight.
+
+It will give an output like: \textrm{Roman text}
+
+The corresponding switch declaration is \texttt{\textbackslash rmfamily}
+
+    \subsection{\textsf{Sans Serif text}}
+
+\texttt{\textbackslash textsf} can make content in sans serif font. 
+
+The output will be like: \textsf{Sans serif text}
+
+The corresponding switch declaration is \texttt{\textbackslash sffamily}
+
+    \subsection{\texttt{monospaced text}}
+
+\texttt{\textbackslash texttt} will generate text in typewriter (monospace) font. 
+
+It will give an output like: \texttt{Monospaced text}
+
+The corresponding switch declaration is \texttt{\textbackslash ttfamily}
+
+    \subsection{\textsc{Small Caps}}
+
+\texttt{\textbackslash textsc} will generate capital letters of the input which has the same size of a lowercase letter.
+
+The output will be like: \textsc{Small caps text}.
+
+The corresponding switch declaration is \texttt{\textbackslash scshape}.
+
+
+
+
+
+
+		\subsection{color}
+
+You can also change the color of the text by using \texttt{xcolor} package. Always remember to \texttt{usepackage}!
+
+You can achieve the following functions:
+\begin{enumerate}
+	\item Apply Color to the Text
+\\	\textbf{Syntax 1}
+\texttt{
+\\ 	\textbackslash textcolor\{color\}\{text\}
+}
+\\This is a command that changes the color of the text in the argument.
+\\\textbf{Syntax 2}
+\texttt{
+\\		\textbackslash color \{color\}
+}
+\\This is a declaration that changes the color of all subsequent text within the current "scope" (usually defined by curly braces \{\} or an environment with \texttt{begin} and \texttt{end}
+
+	\item Use predefined and custom colors
+\textbf{predefined colors}
+\\The \texttt{xcolor} package provides several standard colors by default, including \texttt{red, green, blue, cyan, magenta, yellow, black, gray} and \texttt{white}
+\\\textbf{custom colors}
+\\You can define your own color using different color modes (RGB, CMYK, etc.)
+\\Syntax:
+\texttt{
+\\			\textbackslash definecolor\{name of the new color\}\{RGB\}\{100, 150, 220\} \%RGB values from 0 to 255
+\\			\textbackslash \{another name\}\{cmyk\}\{0.5, 0.8, 0, 0.1\} \%CMYK values from 0 to 1
+\\
+\\			\textbackslash textcolor\{the name of the color\}\{The text uses a custom RGB color\}
+}
+
+	\item Other color applications
+\begin{itemize}
+	\item Colored Boxes
+\\	Create a box with a background color using \texttt{\textbackslash colorbox} or a framed box with \texttt{\textbackslash fcolorbox}
+\\		\textbf{Syntax}
+\texttt{
+\\			\textbackslash colorbox\{yellow\}\{The text that is being highlighted\}
+\\			\textbackslash fcolorbox\{red\}\footnote{This is for the color of the frame}\{yellow\}\footnote{This is for the color of the background}\{The text that is being framed and highlighted\}
+}
+	\item Page Color
+\\Change the background color of the entire page using \texttt{\textbackslash pagecolor\{color\}}
+\end {itemize}
+\end{enumerate}
+
+    \subsection{A new page}
+Just a simple declaration: \texttt{\textbackslash newpage}. Put it anywhere you want the content to end on a page without no more following content. Usually at the end of a section.
+
+    \subsection{A new paragraph}
+A blank line between contents will make a new paragraph for the next one. The new paragraph will have an \textit{indent} in front.
+
+Mind that a new paragraph can't start with a blank line (\texttt{\textbackslash \textbackslash}
+
+You can also end a line by using \texttt{\textbackslash par}. It is used to clarify in macros, environments or groups since it has the same function as a blank line in normal text. For example:
+\texttt{\{Some text \textbackslash par\}}
+
+
+    \subsection{A new line}
+
+You can use \texttt{\textbackslash \textbackslash} to force a new line. It is widely used in:
+\begin{itemize}
+    \item Tables 
+    \item Inside an environment
+    \item In poetry (the \texttt{verse} environment)
+\end{itemize}
+
+		\subsection{spacing}
+            \label{subsubsec:spacing}
+
+All the multiple spacing will be treated as a single spacing in LaTex, whatever it is in main text or in a \texttt{\textbackslash texttt\{\}} command. It is a "yes or no" problem. 
+
+If you want to insert some extra spacing, you need some specific commands. 
+
+\begin{itemize}
+\item \texttt{\textbackslash  } — A small space about the width of a space character
+\item \texttt{\textbackslash quad} - space equal to the current font size
+\item \texttt{\textbackslash hspace\{<length>\}} - customize horizontal space (e.g. 1cm, 2em, 3pt)
+\item \texttt{\textbackslash vspace\{<length>\}} - customize space between lines/paragraphs. 
+\end{itemize}
+
+In Maths Mode, there are some other\footnote{All the commands in Text Mode still applies in Marhs Mode} specific comma: 
+
+\begin{itemize}
+\item \texttt{\textbackslash ,} - thin space 
+\item \texttt{\textbackslash :} - medium space 
+\item \texttt{\textbackslash ;} - thick space 
+\item \texttt{\textbackslash !} - negative thin space (pulls symbols closer)
+\end{itemize}
+
+    \subsection{Font size} 
+
+We are able to use the following \textit{declarations} to change the font size of a text:
+\begin{itemize}
+    \item \texttt{\textbackslash huge}
+    \item \texttt{\textbackslash large}
+    \item \texttt{\textbackslash normalsize}
+    \item \texttt{\textbackslash small}
+\end{itemize}
+
+\subsection{Typing in code}
+
+Theoretically, you can type in code using all basic LaTeX commands. However, to make your life easier, you can use \texttt{listings} package. 
+
+Here we give an example:\texttt{
+\\  \textbackslash usepackage\{listings\}
+\\  
+\\  \textbackslash lstset\{
+\\  language=Python,
+\\  basicstyle=\textbackslash ttfamily,
+\\  keepspaces=true,
+\\  frame=single,
+\\  numbers=left
+\\
+\\  \textbackslash begin\{document\}
+\\  
+\\  \textbackslash begin\{lstlisting\}[{\rmfamily <You can use "language=..." to specify if the language is not defined at the }lstset>]
+\\  <The code here>
+\\  \textbackslash end\{lstlisting\}
+\\
+\\  \textbackslash end\{document\}
+}
+
+There are several optional arguments in the preamble. 
+\begin{center}
+    \begin{tabular}{T|l}
+        \hline
+       language  & predefine the language for the \textbf{whole} document \\
+       \hline
+       basicstyle  &  the font for the code \\
+       \hline
+       keepspaces & keep the indent and spacing as it was typed in \\
+       \hline
+       frame & the rectangular box around the environment \\
+       \hline
+       numbers & the marking number \\
+       \hline
+    \end{tabular}
+\end{center}
+
+You can also insert the code in a file: \texttt{\textbackslash lstinputlisting\{example.py\}}
+\newpage
+
+
+\section{Table of content}
+
+Use the command \texttt{\textbackslash tebleofcontents} to make a table of contents at the place. 
+
+BY default, the name of the table is \texttt{Contents}. However, you can change it by defining: 
+\\ \texttt{\textbackslash renewcommand\{contentsname\}\{<new name>\}} before the \texttt{\textbackslash begin\{document\} command.}.
+
+\newpage
+
+
+\section{Collaborative files}
+
+Sometimes you are going to write a long document and you want to split it into multiple files: One main "root" file and multiple other files that collaborate to the root file. There are several main commands.
+
+    \subsection{\texttt{\textbackslash input}}
+This command is used to make a file work as though it was typed in here. So it can be used for any material. 
+
+Use: \texttt{\textbackslash input\{<file name>\}}. Make sure the file is under the same tree. 
+
+It can: 
+\begin{itemize}
+    \item \textit{be used in any part in the document}, including the preamble. 
+    \item \textit{No automatic page breaks before or after}
+    \item \textit{can be nested}. You can insert \texttt{\textbackslash input} inside anothr \texttt{\textbackslash input file.} 
+\end{itemize}
+
+    \subsection{\texttt{\textbackslash include}}
+This command works for chapters only: It will start a new page and make some internal adjustments. It allows us to be selective in which chapters, so you can work on part of the document rather than the whole thing.
+
+Use: \texttt{\textbackslash include\{<file name (or chapter name)>\}}
+
+It can:
+\begin{itemize}
+    \item \textit{only appear in the main document}
+    \item \textit{cannot be nested}
+\end{itemize}
+
+    \subsection{\texttt{\textbackslash includeonly}}
+
+This command can include multiple chapters. 
+
+Use: \texttt{\textbackslash includeonly\{<file1>,<file2>,...\}}
+
+    \subsection{Splitting the document into parts}
+
+\texttt{\textbackslash frontmatter}, \texttt{\textbackslash mainmatter} and \texttt{\textbackslash backmatter}  are declarations that will affect the formatting. For example, \texttt{\textbackslash frontmatter} changes ther page numbering to Roman numbers. 
+
+\textbf{\textit{Mind they only work for \texttt{book} document class!}}
+
+The \texttt{\textbackslash appendix} command changes the numbering to \texttt{A, B} etc. So for the first chapter after \texttt{\textbackslash appendix}, the header will be \texttt{Appendix A}. 
+
+Use:\texttt{
+\\  \textbackslash documentclass\{book\}
+\\  ......
+\\  \textbackslash begin\{document\}
+\\  \textbackslash frontmatter
+\\  \textbackslash chapter\{1\}
+\\  ......
+\\  \textbackslash appendix 
+\\  \textbackslash chapter\{appendix\} 
+\\  
+\\  \textbackslash end\{document\}
+}
+
+
+\newpage
+
+
+\section{Reference}
+
+	\subsection{Cross-referencing}
+
+We use \texttt{\textbackslash label} and \texttt{\textbackslash ref} to refer to some content within the document. 
+
+		\subsubsection{\texttt{\textbackslash label}}
+
+You can use \texttt{\textbackslash label} in any numbered environment\footnote{figure, table, list (You need a new package called \texttt{cleveref} to make \texttt{\textbackslash label} valid in a list) and theorem} or after commands that generate numbers\footnote{sections and subsections}
+
+The \texttt{\textbackslash label} command always refers to the previous numbered entity. That means that \texttt{\textbackslash label} always has to come \textit{after} the thing you want to refer to. In particular, when you create floats, the \texttt{\textbackslash label} has to come \textit{after} the \texttt{\textbackslash caption} command, but within the float environment. 
+
+			\subsubsection{\texttt{\textbackslash ref}}
+            \label{subsubsec:ref}
+
+The content inside the brackets of \texttt{\textbackslash label\{\}} and \texttt{\textbackslash ref\{\}} should mach with each other. 
+
+You may see references that show in an output PDF as \texttt{\textbf{??}}. This is because LaTex will store the information about the labels in an auxiliary file. When the document is first compiled, the label has not been saved. The process of first compiling is the process of storing the information in the auxiliary file. To solve it, just run the document another time.
+
+In normal cases, we will put a \verb|~| character in front of the \texttt{\textbackslash ref} command. This can prevent the line breaking. putting in a tilde (\verb|~|) means LaTex won't break the line. 
+
+		\subsubsection{\texttt{\textbackslash pageref}}
+
+Like \texttt{\textbackslash ref}, the \texttt{\textbackslash pageref} is used to get the page number of the label.
+
+		\subsubsection{An example}
+\texttt{
+\\	\textbackslash begin\{document\}
+\\	This is a sample document
+\\
+\\	\textbackslash section\{First section\}
+\\	Text of the first section
+\\
+\\	\textbackslash subsection\{Subsection of the first section\}
+\\	\textbackslash label\{subsec:labelone\}
+\\ Text
+\\	\textbackslash begin\{figure\}
+\\	\textbackslash includegraphics\{example+figure\}
+\\	\textbackslash caption\{Example figure\}
+\\	\textbackslash label\{fig:labelone\}
+\\	\textbackslash end\{figure\}
+\\	
+\\	In subsection\textasciitilde \textbackslash ref\{subsec:labelone\} on page \textasciitilde \textbackslash pageref\{fig:labelone\} is the figure\textasciitilde \textbackslash ref\{fig:labelone\} 
+\\
+\\	\textbackslash end\{document\}
+}
+
+The name of the label can be anything, the \texttt{subsection:labelone} and \texttt{fig:labelone} is just for an easy understanding
+
+    \subsection{Citations and References}
+
+Sometimes, you will get the information of the sources from one or more external files. Such a file is a database of references, containing the information in a processing-friendly format. Using one or more reference databases lets you re-use information and avoid manual formatting.
+
+        \subsubsection{thebibliography}
+
+Bibliography is a set of \texttt{\textbackslash bibitems}. \texttt{thebibliography} is an environment that can be defined at the main text. The place of the definition does not matter. For example, you can define the bibliography at the end of the document but using it at the beginning. 
+
+By default, \texttt{thebibliography} environment is a numbered lists with labels.
+
+Here is an example: \texttt{
+\\  \textbackslash begin\{thebibliography\}\{9\}
+\\  \textbackslash bibitem\{textbook\}
+\\  Donald E. Knuth (1986) \textbackslash emph\{The TeX Book\}, Addison-Wesley Professional. 
+\\
+\\  \textbackslash bibitem\{lamport94\}
+\\  Leslie Lamport (1994) \textbackslash emph\{LaTeX: a document preparation system\}, Addison-Wesley, Massachusetts, 2nd ed.
+\\  \textbackslash end\{thebibliography\}
+}
+
+By default, the \texttt{thebibliography} will generate a numberless section with <section name> at the place where its code is put. And you can use <referring name> to refer to it at other places. The <section name> and <referring name> will vary with the document class. 
+\begin{center}
+    \begin{tabular}{c|c|c}
+        document class & <section name> & <referring name>\\
+        \toprule
+         article & References & \texttt{\textbackslash refname}\\
+         \midrule
+         book or report & Bibliography & \texttt{\textbackslash bibname}
+    \end{tabular}
+\end{center}
+
+Each \texttt{\textbackslash bibitem} will take a \textit{cite key} as its parameter, which you can use \texttt{\textbackslash cite} commands. When using the \texttt{\textbackslash cite} command, the number of the corresponding source will appear. 
+
+Note that the \texttt{\textbackslash begin\{thebibliography\}} takes a numerical argument, this is the widest label expected. For example, if you have 12 entries, the argument $n$ should be $n\geq12$. 
+
+Same as we mentioned at section\ref{subsubsec:ref}, the first time we compile will get a \texttt{[?]}. Just compile it one more time.
+
+However, \texttt{thebibliography} has many drawbacks:
+\begin{itemize}
+    \item You cannot decide the fonts nor the indent
+    \item You need to arrange the source by yourself to make it into some certain order (like alphabetical order by the last name of the author)
+\end{itemize}
+So we are introducing Bib\TeX \ here.
+
+    \subsubsection{Bib\TeX}
+    \label{subsubsec:bibtex}
+
+Bib\TeX makes use of a \textit{bibliography database files} (\texttt{.bib} files). .bib files are plain text files with \texttt{.bib} extensions. Make sure that they are under the same dictionary as the main file. You can just simply create make a \texttt{.bib} file by changing the extension form .tex to .bib when using Overleaf. 
+
+A \texttt{.bib} file is a file that contains a series of entries, there are various types of entries, including:
+\begin{center}
+    \begin{tabular}{l|p{55ex}}
+        article & An article from a journal, magazine, newspaper or periodical  \\
+        \hline
+        book & A book where the publisher is clearly identifiable \\
+        \hline 
+        booklet & a printed work that is bound (the paper are collected or stuck like a book), but does not have an identifiable publisher \\
+        \hline 
+        inbook & A section, such as an chapter, or page range within a book \\
+        \hline
+        incollection & A titled section of a book. (Such as a short story within a collection) \\
+        \hline 
+        conference & An article that has been included in conference proceedings \\
+        \hline
+        manual & A technical manual for a machine software such as would come with a purchase to explain operation to the new owner \\
+        \hline 
+        masterthesis & A thesis written for the Master's level degree \\
+        \hline
+        misc & Used if none of the other entry match the source, like a webpage, lecture slides or personal notes.\\
+        \hline
+        phdthesis & A thesis written for the PhD level degree \\
+        \hline 
+        proceedings & A conference proceeding \\
+        \hline
+        techreport & An institutionally published report such as a report from a school, an organization, or a company \\
+        \hline
+        unpublished & A document that has not been officially published such as a paper draft or manuscript in preparation \\
+    \end{tabular}
+\end{center}
+
+Here is an example for an \texttt{article} entry. \texttt{
+\\  @article\{article1,
+\\  title=\{Literate Programming\},
+\\  author=\{Donald E. Knuth \},
+\\  journal=\{The Computer Journal\},
+\\  volume=\{27\},
+\\  number=\{2\},
+\\  pages=\{97----111\},
+\\  year=\{1984\},
+\\  publisher=\{Oxford University Press\}
+\\  \}
+}
+
+\textit{Every} bibliography entry should have an author, year and title field, no matter what type it is.
+
+\textbf{How to correctly write the name of the author?}
+\begin{itemize}
+    \item Multiple authors
+\\  In a .bib file, commas are \textit{only} used to separate the last name from the first name of the author if the last name is written first. Individual author names are separated by \texttt{and}. For example:\texttt{
+\\  author = \{Jane Doe and John Goodenough and Foo Bar\}
+}
+\\or \texttt{
+\\  author = \{Doe, Jane and Goodenough, John and Bar, Foo\}
+}
+    \item Multiple-word last names
+\\  If the author's name is made up of multiple words separated by spaces ot it's an organisation, \textit{place an extra braces around the last name} so the compiler will recognize. For example:\texttt{
+\\  author = \{\{World Health Organization\}\}
+}
+\\ or \texttt{
+\\  author = \{Greert \{Van der Plas\} and John Doe\}
+}
+\end{itemize}
+
+Note that there is also a cite key as before, which we can use as the argument in the \texttt{\textbackslash cite\{\}} command. 
+
+In order to specify the reference style, we need to add the command \texttt{\textbackslash bibliographystyle\{\}} at the end of the main .tex file. Also, in order to link the .bib file to the main .tex file, we need to add \texttt{\textbackslash bibliography\{<name of the .bib file>\}} at the end of the main file. The <name of the .bib file> is the name \textit{not} including the .bib extension. 
+
+So, at the end of the main file, always remember to add:\texttt{
+\\  \textbackslash bibliographystyle\{\}
+\\  \textbackslash bibliography\{\}
+}
+
+Some other notes: 
+\begin{itemize}
+    \item Even though the .bib file can contain more reference source than what is used in the main file, the reference list printed is only the source used in the file.
+    \item The order of the source in the .bib file does not have any affect to the order of the reference list in the main file, and the in-text reference has a number in the same order as the reference list.
+    \item No matter how you put the author name in the .bib source, the output in the main file (whether it is "John Doe" or "Doe, John" or "J. Doe" or "Doe, J.") is controlled by \texttt{\textbackslash bibliographystyle}
+    \item \% is not a comment character in .bib files!
+\end{itemize}
+
+        \textbf{Ways to get \texttt{.bib} files}
+\begin{itemize}
+    \item Edit the \texttt{.bib} file as plain text
+\\  Because \texttt{.bib} files are plain text, you can edit them by hand. Note that Google Scholar provide the corresponding plain text for \texttt{.bib} file. Just click on the \texttt{Reference} icon at the bottom of each result. Then choose \texttt{BibTeX} and it will give you the plain text that you can copy and paste. But always double check!
+    \item Help from GUI-based \texttt{.bib} editors
+\\  You can download JabRef to manage your reference. 
+\end{itemize}
+
+        \subsubsection{biblatex}
+Biblatex can provide an easier and more flexible way to manage the format and has a better language localization. Just as Bib\TeX, biblatex also need an external bibliography file (.bib) as a source. Here's a complete example of main file:\texttt{
+\\  \textbackslash documentclass\{article\}
+\\  \textbackslash usepackage[utf8]\{inputenc\}
+\\  
+\\  \textbackslash usepackage\{biblatex\}
+\\  \textbackslash addbibresource\{ref.bib\}
+\\
+\\  \textbackslash begin\{document\}
+\\  The first cite \textbackslash cite\{01\} and the second cite \textbackslash cite\{02\}
+\\
+\\  \textbackslash printbibliography
+\\
+\\  \textbackslash end\{document\}
+}
+
+There are four relevant commands here:
+\begin{itemize}
+    \item \texttt{\textbackslash usepackage\{biblatex\}}
+\\  Imports the package biblatex
+    \item  \texttt{\textbackslash addbibresource\{ref.bib\}}
+\\  Link the main file with the resource .bib file. Appearently, the name contains the extension. 
+    \item \textbackslash cite\{01\}
+\\  This command inserts a reference that corresponds to an element in the bibliography within the main document. "01" is a key that is given in the bibliography file.
+    \item \texttt{\textbackslash printbibliography}
+\\  Prints a list of cited references. The default title is "Reference" for article and "Bibliography" for books and reports.
+\end{itemize}
+
+The \texttt{.bib} file is the same as in \ref{subsubsec:bibtex}.
+
+
+\textbf{optional argument for \texttt{usepackage}}
+
+There are also some optional arguments when \texttt{\textbackslash usepackage\{biblatex\}}, They are:\texttt{
+\\  backend=biber
+\\  style=alphabetic
+\\  sorting=ynt
+}
+
+Let's dive into it one by one.
+\begin{itemize}
+    \item \texttt{backend=biber}
+\\  Sets the backend to sort the bibliography. \texttt{biber} is the default one. There are also some other options, but they are not as fruitful.
+    \item \texttt{style=alphabetic}
+\\  Defines the bibliography style and citation style. Depending on the style more commands might be available. Search when you need. Check Table\ref{table:citationstyle} for some frequent used reference style. However, there are also some other styles, like: \texttt{numeric, numeric-comp, numeric-verb, alphabetic, authoryear, authortitle, verbose, reading ......}. You can check \href{https://www.overleaf.com/learn/latex/Biblatex_bibliography_styles}{here}. 
+\begin{longtable}{l|T}
+       \textbf{Citation style}  &  stylename \\
+       \toprule
+        ACS & chem-acs \\
+        AIP & phys(*) \\
+        Nature & nature \\
+        Science & science \\
+        IEEE & ieee \\
+        Chicago & chicago-authordate \\
+        MLA & mla \\
+        APA & apa \\
+\caption{popular citation styles}
+\label{table:citationstyle}
+\end{longtable}
+    \item \texttt{sorting=ynt}
+\\  Determines the criteria to sort the bibliographic sources. There are some other options:
+\begin{tabular}{T|l}
+    nty & sort by name, title, year \\
+    \hline
+    nyt & sort by name, year, title \\
+    \hline
+    nyvt & sort by name, year, column, title \\
+    \hline
+    anyt & sort by alphabetic label, name, year, title \\
+    \hline
+    anyvt & sort by alphabetic label, name, year, volumn, title \\
+    \hline
+    ydnt & sort by year (descending), name, title \\
+    \hline
+    none & entries are processed in citation order \\
+\end{tabular}
+\end{itemize}
+
+            \textbf{other commands when you cite}
+
+In Table \ref{table:biblatexcitecommands} we give some commands that is designed for \textbf{biblatex}.  We are using \texttt{Smith, 2004} as an example.
+\begin{table}[h]
+\centering
+\begin{tabular}{T|l}
+    \textbackslash textcite\{\} & Smith (2004) \\
+    \hline
+    \textbackslash parencite\{\} & (Smith 2004) \\
+    \hline
+    \textbackslash autocite\{\} & Adapts to the style automatically \\
+    \hline
+    \textbackslash cite\{\} & Smith 2004 -- basic, no parentheses \\
+    \hline
+    \textbackslash footcite\{\} & Citation in a footnote \\
+    \hline
+    \textbackslash fullcite\{\} & Full bibliography inline \\
+\end{tabular}
+    \caption{biblatex cite commands}
+    \label{table:biblatexcitecommands}
+\end{table}
+
+Mind that for different styles the outcome may be a little bit different. (Like in apa the \texttt{\textbackslash parencite} will be like: (Smith, 2004))
+
+There are also some commands that is under \texttt{natbib} package. To use it, you can:
+\begin{itemize}
+    \item \texttt{\textbackslash usepackage\{natbib\}}
+\\  or:
+    \item \texttt{\textbackslash usepackage[natbib=true]\{biblatex\}}
+\end{itemize}
+
+\begin{longtable}{|T|l|}
+    \multicolumn{2}{c}{\texttt{style=authoryear}} \\
+    \hline
+    \textbackslash citet\{\} & Smith (2024) \\
+    \hline
+    \textbackslash citep\{\} & (Smith, 2024) \\
+    \hline
+    \textbackslash citet*\{\} & Smith, Jones, and Lee (2024) [all authors] \\
+    \hline
+    \textbackslash citep*\{\} & (Smith, Jones, and Lee, 2024) \\
+    \hline
+    \textbackslash citeauthor\{\} & Smith \\
+    \hline
+    \textbackslash citeyear\{\} & 2024 \\
+    \hline
+    \multicolumn{2}{c}{\texttt{style=numeric} } \\
+    \hline
+    \textbackslash citet\{\} & Smith [1] \\
+    \hline
+    \textbackslash citep\{\} & [1] \\
+    \hline
+\end{longtable}
+\newpage
+
+
+    \subsection{hyperlink}
+You can add a hyper link using \texttt{hyperref} package. There are two commands:
+\begin{itemize}
+    \item \texttt{\textbackslash url\{\}}
+\\  This is for a link that does not have a description. And in the generated pdf you will have a printed url. use it like: \texttt{\textbackslash url\{<url>\}}
+    \item \texttt{\textbackslash href\{\}\{\}}
+\\  This is for a link that has a description. In the pdf the description will be printed, if you click, it will derect you to the url you typed. Use it like: \texttt{\textbackslash href\{<url>\}\{<description\}>}
+\end{itemize}
+
+The url can either be a link or a email adress.
+
+\newpage
+
+
+\section{Maths}
+
+In maths mode, spaces are ignored. But it's always a good habit to use correct spacing between characters.
+
+There are two forms of math mode: 
+\begin{itemize}
+\item inline
+\item display
+\end{itemize}
+
+\textit{Note: There are also some other "LaTex-like" input in other places, which are slightly different, here we present exact LaTex.}
+	
+	\subsection{Inline math mode and mathematical notation} 
+
+		\subsubsection{Inline math mode basis}
+
+Inline math mode is using a pair of dollar symbols (\texttt{\$…\$})\footnote{mind the notation of \$ character, see ~\ref{subsec:specialcharacter}}, it is also possible to use the notation \texttt{\textbackslash(…\textbackslash)}. Simple expressions are entered without any special markup, you will see math is spaced out nicely and has letters in italic.
+
+Inline Math mode will restrict the vertical size of the expression so that the formula would not disturb the line spacing of the paragraph. 
+
+All mathematics should be marked up as math, even if it is a single digit like 2. You should always wrap it in \texttt{\$2\$} instead of just \texttt{2}. Because in some document classes, the math mode may have different font with normal text. 
+
+There are some built-in command in Latex math mode, like: \texttt{\$\textbackslash sin\$} for $\sin$, \texttt{\$\textbackslash log\$} for $\log$ and \texttt{\$\textbackslash theta\$} for $\theta$. 
+
+For more commands, you can either check \texttt{detexify.kirelabs.org} or \texttt{overleaf.com\textbackslash learn}
+
+		\subsubsection{superscripts and subscripts}
+
+Use \texttt{\^} to add superscripts and use \texttt{\_} to add subscripts. For example: \texttt{\$a\^\{b\}\$} will give an output of: $a^{b}$ and \texttt{\$a\_\{b\}\$} will give an output of $a_{b}$
+
+	\subsection{Display maths}
+
+Display math mode is set centered by default and is used for larger equations that are \textit{part of a paragraph}. It do not allow a paragraph to end within the environment. You can use \textit{exact} the same commands for display maths mode as for inline math mode. 
+
+There are two basic syntaxes: 
+\begin{itemize}
+\item \texttt{\textbackslash [……\textbackslash ]} \footnote{You can write these two in a seperate line to make it more readable}
+\item \texttt{\textbackslash begin\{equation\} …… \textbackslash end\{equation\}} \footnote{This will give you a numbered equation which can be used for reference}
+\end{itemize}
+
+An simple example:\texttt{
+\\	\textbackslash [
+\\	\textbackslash int\_\{-\textbackslash infty\}\^\{+\textbackslash infty\} e\^\{-x\^2\} \textbackslash, dx
+\\	\textbackslash ]
+}
+
+Will get output like:
+\[
+\int_{-\infty}^{+\infty} e^{-x^2} \, dx
+\]
+
+Notice that we add one piece of manual spacing here: \texttt{\textbackslash,} which makes a thin space before the \texttt{dx}, which is not mandatory. 
+
+Also, if you want to type some normal text inside such an maths environment, you can use \texttt{\textbackslash text\{\}} command.
+
+	\subsection{\texttt{amsmath} package for more tools}
+
+Mathematical notation is very rich and the built-in tools in LaTex can't cover everything. The \texttt{amsmath} package gives us a lot more choices. For example, you can write:
+\begin{description}
+\item[sequences] using \texttt{align} environment
+\item[matrex] using \texttt{matrix} design 
+\end{description}
+
+        \subsubsection{the use of *}~\footnote{Mind that this is also inside the \texttt{amsmath} package!}
+
+For all the maths environments, you can add an \texttt{*} after the name of the environment to tell it not generate a number. For example, write \texttt{\textbackslash begin\{equation*\}} and the corresponding end.
+
+		\subsubsection{\texttt{align} environment} 
+
+The \texttt{align} environment will align the content after \texttt{\&} mark in every line vertically. Here is an example: \texttt{
+\\  Solve for the following recurrence for \$ n,k\textbackslash geq 0\$
+\\  \textbackslash begin\{align*\}
+\\  Q\_\{n,0\} \&=1 \textbackslash quad \footnote{This is a spacing command, see \ref{subsubsec:spacing}} Q\_\{0,k\} = [k=0]; \textbackslash \textbackslash
+\\  Q\_\{n,k\} \&= Q\_\{n-1,k\} + Q\_\{n-1,k-1\} + \textbackslash binom\{n\}\{k\}, \textbackslash quad\textbackslash text\{for \$n\$, \$k>0\$.\}
+\\  \textbackslash end\{align*\}
+}
+
+You can get output like:
+\\Solve the following recurrence for $ n,k\geq 0 $:
+\begin{align*}
+  Q_{n,0} &= 1   \quad Q_{0,k} = [k=0];  \\
+  Q_{n,k} &= Q_{n-1,k}+Q_{n-1,k-1}+\binom{n}{k}, \quad\text{for $n$, $k>0$.}
+\end{align*}
+
+The \texttt{align} can also be used for multiple columns. Just like a table, the \texttt{\&} can make the spacing (between different equations in the same row) aligned vertically.
+
+The \texttt{\textbackslash binom} command is also a command from \texttt{amsmath} package.
+
+        \subsubsection{other aligned-required cases}
+
+For other cases, we can use \texttt{gather} and \texttt{multline} enviorenment
+
+\texttt{gather} environment can make multi-line displays that do not need alignment. Just add double backslash (\texttt{\textbackslash \textbackslash}) at the end of one desired line. 
+
+\texttt{multline} can split a larger expression over multiple lines, aligning the first line to the left, and the last to the right. Just add a double backslash at the end of each desired line,
+
+        \subsubsection{matrices}
+
+There are three types of matrices that you can type, which are just different notations, they are:
+\begin{center}
+    \begin{tabular}{l|l}
+        matrices \textbf{without} brackets & using \texttt{matrix} environment \\
+        \hline
+        matrices with \textbf{round} brackets & using \texttt{pmatrix} environment \\
+        \hline
+        matrices with \textbf{square} brackets & using \texttt{bmatrix} environment 
+    \end{tabular}
+\end{center}
+
+The syntax for matrices is a little bit like a table. Here's an example:\texttt{
+\textbackslash [
+\\  \textbackslash begin \{matrix\}
+\\  a \& b \& c \textbackslash \textbackslash
+\\  d \& e \& f
+\\  \textbackslash end\{matrix\}
+\textbackslash ]
+}
+
+You will get output like:
+\[
+\begin{matrix}
+    a & b & c \\
+    d & e & f
+\end{matrix}
+\]
+Mind that the \texttt{matrix} environment should be inside a display math mode!
+
+For other type of matrices, just replace \texttt{matrix} with \texttt{pmatrix} or \texttt{bmatrix}. 
+
+    \subsection{Fonts in math mode}
+
+There are many different fonts in Math, and often different fonts have different meanings. Here are some:
+\begin{center}
+    \begin{tabular}{c|m{40ex}|c}
+         Command Name & Function & Example \\
+         \texttt{mathrm} & roman & $\mathrm{M}$ \\
+         \texttt{mathit} & italic & $\mathit{M}$ \\
+         \texttt{mathbf} & Boldface & $\mathbf{M}$ \\
+         \texttt{mathsf} &  sans serif & $\mathsf{M}$ \\
+         \texttt{mathtt} & monospaced (typewriter), just like \texttt{\textbackslash texttt} & $\mathtt{M}$ \\
+         \texttt{mathbb} & double-struck (blackboard bold) \textbf{This comes from \texttt{amsfonts} package!} & $\mathbb{M}$ \\
+    \end{tabular}
+\end{center}
+
+\textbf{Note that all these commands take Latin letters as an argument!}
+
+If you want to make other things bold, you can use \texttt{\textbackslash boldmath}
+\\\texttt{\{\textbackslash boldmath \$(x+y)(x-y)=x\^\{2\}-y\^\{2\}\$ \$\textbackslash pi r\^2\$}
+
+    \subsection{Unicode Math}
+
+Some other TeX engines may use OpenType fonts, this means you can use \texttt{unicode-math} package to expand the choice for fonts.
+
+
+\end{document}
